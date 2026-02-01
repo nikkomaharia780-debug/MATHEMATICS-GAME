@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Game Matematika</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #111;
+      color: #fff;
+    }
+    .box {
+      margin-top: 100px;
+      padding: 20px;
+      background: #222;
+      border-radius: 10px;
+      display: inline-block;
+    }
+    input {
+      padding: 8px;
+      font-size: 16px;
+      width: 100px;
+    }
+    button {
+      padding: 8px 15px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2 id="question">Soal</h2>
+  <input type="number" id="answer">
+  <br><br>
+  <button onclick="check()">Jawab</button>
+  <p id="result"></p>
+  <p>Skor: <span id="score">0</span></p>
+</div>
+
+<script>
+  let score = 0;
+  let correctAnswer = 0;
+
+  function newQuestion() {
+    let a = Math.floor(Math.random() * 10) + 1;
+    let b = Math.floor(Math.random() * 10) + 1;
+    let ops = ["+", "-", "×"];
+    let op = ops[Math.floor(Math.random() * ops.length)];
+
+    if (op === "+") correctAnswer = a + b;
+    if (op === "-") correctAnswer = a - b;
+    if (op === "×") correctAnswer = a * b;
+
+    document.getElementById("question").innerText = `${a} ${op} ${b} = ?`;
+    document.getElementById("answer").value = "";
+  }
+
+  function check() {
+    let userAnswer = Number(document.getElementById("answer").value);
+    if (userAnswer === correctAnswer) {
+      score++;
+      document.getElementById("result").innerText = "✅ Benar!";
+    } else {
+      document.getElementById("result").innerText = "❌ Salah!";
+    }
+    document.getElementById("score").innerText = score;
+    newQuestion();
+  }
+
+  newQuestion();
+</script>
+
+</body>
+</html>
